@@ -20,11 +20,7 @@ Use the matrix below to track compatibility per device and capability.
 | Capability | AirPods Pro 3 | AirPods Pro 2 (Lightning) | Other AirPods candidates | Powerbeats Pro 2 | Other Beats candidates |
 | --- | --- | --- | --- | --- | --- |
 | Device discovery | Verified | Pending | Pending | Pending | Exploratory |
-| One-earbud discovery and control | Verified | Pending | Pending | Pending | Exploratory |
 | `status` | Pending | Pending | Pending | Pending | Exploratory |
-| Left/right ear placement | Pending | Pending | Pending | Pending | Exploratory |
-| Selected audio output observation | Verified | Pending | Pending | Pending | Exploratory |
-| Selected audio input observation | Verified | Pending | Pending | Pending | Exploratory |
 | `listening-mode get` | Verified | Verified | Pending | Verified | Exploratory |
 | `listening-mode list` | Verified | Verified | Pending | Verified | Exploratory |
 | `listening-mode set` | Verified | Verified | Pending | Verified | Exploratory |
@@ -38,11 +34,13 @@ with pods-control 0.6.0. The record is under
 [Powerbeats Pro 2](#powerbeats-pro-2).
 
 The matrix tracks individual resource commands, the aggregate `status` command,
-selected input/output observations, one-earbud behavior, and `support-report`
-metadata separately because they exercise different private macOS paths.
-Selection verification requires all four output-only, input-only, both, and
-neither cases in the
-[hardware-testing guide](hardware-testing.md#selected-audio-inputoutput-release-check).
+and `support-report` metadata separately because they exercise different
+private macOS paths. It lists only capabilities that a support report or a
+single command run can verify. Selected input/output observation, left/right
+ear placement, and one-earbud control need a person to change routes or remove
+earbuds during the test. Their results are under
+[manual verification results](hardware-testing.md#manual-verification-results)
+in the hardware-testing guide.
 
 `status` starts with the public list of available Core Audio devices, not the
 selected output. An endpoint must be ordinary and nonaggregate, use classic
@@ -180,8 +178,8 @@ Conversation Awareness is unavailable. The query answers and a setter is
 exposed, and the write test skipped it because the device reports the
 capability as not supported. A skip is not a verified set.
 
-`listening-mode cycle`, `status`, ear placement, selected input and output, and
-one-earbud control were outside this report. Those cells stay Pending.
+`listening-mode cycle` and `status` were outside this report, so those cells
+stay Pending. The manual checks have not been run on this device.
 
 The table omits models without documented listening modes, such as AirPods 1
 through 3, AirPods 4 without ANC, Beats Solo 4, Beats Solo Buds, and Powerbeats

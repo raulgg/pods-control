@@ -1,9 +1,27 @@
 # Hardware testing
 
 Use this guide to verify private-API behavior across an AirPods placement
-change. Record the macOS version and device in the pull request, and update the
-[device compatibility matrix](compatibility.md) when a check changes a device or
-capability status.
+change. Record the macOS version and device in the pull request, and update
+[manual verification results](#manual-verification-results) when a check
+changes a device's result. The
+[device compatibility matrix](compatibility.md) covers the capabilities that a
+support report or a single command run can verify.
+
+## Manual verification results
+
+These checks need a person to change audio routes or remove earbuds during the
+test, so they are tracked here instead of in the compatibility matrix. Devices
+not listed have not been checked.
+
+| Check | AirPods Pro 3 | AirPods Pro 2 (Lightning) | Powerbeats Pro 2 |
+| --- | --- | --- | --- |
+| [Selected audio output observation](#selected-audio-inputoutput-release-check) | Verified | Pending | Pending |
+| [Selected audio input observation](#selected-audio-inputoutput-release-check) | Verified | Pending | Pending |
+| [Left/right ear placement](#leftright-ear-placement-status-check) | Pending | Pending | Pending |
+| [One-earbud discovery and control](#one-earbud-feature-control-regression-check) | Verified | Pending | Pending |
+
+Status values have the same meanings as in the
+[compatibility matrix](compatibility.md#status).
 
 ## Selected audio input/output release check
 
@@ -156,9 +174,9 @@ removing the AirPods audio endpoints. In that case `status` returns
 Bluetooth connectivity. Forcing AirPods as output can create or retain the
 endpoints, and switching back to MacBook output may leave them present
 temporarily before macOS tears them down. Repeat the capture after settling and
-keep the compatibility entry Pending until endpoint-absent states have a safe
-BLE/AAP implementation. Do not record raw HAL values, Core Audio handles, or
-Bluetooth addresses in the capture or issue.
+keep the manual verification result Pending until endpoint-absent states have a
+safe BLE/AAP implementation. Do not record raw HAL values, Core Audio handles,
+or Bluetooth addresses in the capture or issue.
 
 ## One-earbud feature-control regression check
 
