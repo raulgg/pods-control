@@ -23,7 +23,7 @@ Use the matrix below to track compatibility per device and capability.
 | `status` | Pending | Pending | Pending | Pending | Exploratory |
 | `listening-mode get` | Verified | Verified | Pending | Verified | Exploratory |
 | `listening-mode list` | Verified | Verified | Pending | Verified | Exploratory |
-| `listening-mode set` | Verified | Verified | Pending | Verified | Exploratory |
+| `listening-mode set` and `cycle` | Verified | Verified | Pending | Verified | Exploratory |
 | `conversation-awareness get` | Verified | Verified | Pending | Unavailable | Exploratory |
 | `conversation-awareness set` | Verified | Verified | Pending | Unavailable | Exploratory |
 | `support-report` metadata | Pending | Verified | Pending | Verified | Exploratory |
@@ -41,9 +41,9 @@ earbuds during the test. Their results are under
 [manual verification results](hardware-testing.md#manual-verification-results)
 in the hardware-testing guide.
 
-`listening-mode cycle` has no row. It picks the next advertised mode with pure
-logic covered by unit tests, then writes through the same path as
-`listening-mode set`. The `get`, `list`, and `set` rows cover it.
+`listening-mode cycle` picks the next advertised mode and then writes through
+the same path as `listening-mode set`, so the two share a row. Cycle needs at
+least two modes from `listening-mode list`.
 
 `status` starts with the public list of available Core Audio devices, not the
 selected output. An endpoint must be ordinary and nonaggregate, use classic
