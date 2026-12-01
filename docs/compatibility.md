@@ -17,21 +17,25 @@ Use the matrix below to track compatibility per device and capability.
 
 ## Capability matrix
 
-| Capability | AirPods Pro 3 | AirPods Pro 2 (Lightning) | Other AirPods candidates | Beats candidates |
-| --- | --- | --- | --- | --- |
-| Device discovery | Verified | Pending | Pending | Exploratory |
-| One-earbud discovery and control | Verified | Pending | Pending | Exploratory |
-| `status` | Pending | Pending | Pending | Exploratory |
-| Left/right ear placement | Pending | Pending | Pending | Exploratory |
-| Selected audio output observation | Verified | Pending | Pending | Exploratory |
-| Selected audio input observation | Verified | Pending | Pending | Exploratory |
-| `listening-mode get` | Verified | Verified | Pending | Exploratory |
-| `listening-mode list` | Verified | Verified | Pending | Exploratory |
-| `listening-mode set` | Verified | Verified | Pending | Exploratory |
-| `listening-mode cycle` | Verified | Pending | Pending | Exploratory |
-| `conversation-awareness get` | Verified | Verified | Pending | Exploratory |
-| `conversation-awareness set` | Verified | Verified | Pending | Exploratory |
-| `support-report` metadata | Pending | Verified | Pending | Exploratory |
+| Capability | AirPods Pro 3 | AirPods Pro 2 (Lightning) | Other AirPods candidates | Powerbeats Pro 2 | Other Beats candidates |
+| --- | --- | --- | --- | --- | --- |
+| Device discovery | Verified | Pending | Pending | Pending | Exploratory |
+| One-earbud discovery and control | Verified | Pending | Pending | Pending | Exploratory |
+| `status` | Pending | Pending | Pending | Pending | Exploratory |
+| Left/right ear placement | Pending | Pending | Pending | Pending | Exploratory |
+| Selected audio output observation | Verified | Pending | Pending | Pending | Exploratory |
+| Selected audio input observation | Verified | Pending | Pending | Pending | Exploratory |
+| `listening-mode get` | Verified | Verified | Pending | Verified | Exploratory |
+| `listening-mode list` | Verified | Verified | Pending | Verified | Exploratory |
+| `listening-mode set` | Verified | Verified | Pending | Verified | Exploratory |
+| `listening-mode cycle` | Verified | Pending | Pending | Pending | Exploratory |
+| `conversation-awareness get` | Verified | Verified | Pending | Unavailable | Exploratory |
+| `conversation-awareness set` | Verified | Verified | Pending | Unavailable | Exploratory |
+| `support-report` metadata | Pending | Verified | Pending | Verified | Exploratory |
+
+The Powerbeats Pro 2 column is one consented `support-report` on macOS 27.0.1
+with pods-control 0.6.0. The record is under
+[Powerbeats Pro 2](#powerbeats-pro-2).
 
 The matrix tracks individual resource commands, the aggregate `status` command,
 selected input/output observations, one-earbud behavior, and `support-report`
@@ -129,14 +133,15 @@ mapping.
 
 ### Beats
 
-Every Beats model in this list is exploratory. We have not tested any of them
-with the CLI, and Beats does not document Conversation Awareness for them. The
-identifiers are the public A-series hardware model numbers. We still need
-real-device reports to see what the private macOS interface returns.
+Powerbeats Pro 2 is partially verified from the consented report below. Every
+other Beats model in this list is exploratory. Beats does not document
+Conversation Awareness for these models. The identifiers are the public
+A-series hardware model numbers. The exploratory rows still need a real-device
+report of what the private macOS interface returns.
 
 | Model | Model identifiers | Bluetooth product ID | Why it is a candidate | Status |
 | --- | --- | --- | --- | --- |
-| Powerbeats Pro 2 | A3157, A3158, A3160 | 0x201D | Apple H2 chip; ANC and Transparency | Exploratory |
+| Powerbeats Pro 2 | A3157, A3158, A3160 | 0x201D | Apple H2 chip; ANC and Transparency | [Partially verified](#powerbeats-pro-2) |
 | Powerbeats Fit | A3476, A3477, A3479 | 0x202F | Apple H1 chip; ANC and Transparency | Exploratory |
 | Beats Fit Pro | A2576, A2577, A2578 | 0x2012 | ANC and Transparency, controlled through iOS listening modes | Exploratory |
 | Beats Solo Pro | A1881 | 0x200C | Noise Cancellation and Transparency listening modes | Exploratory |
@@ -144,6 +149,39 @@ real-device reports to see what the private macOS interface returns.
 | Beats Studio Buds + | A2870, A2871, A2872 | 0x2016 | ANC and Transparency, controlled through iOS listening modes | Exploratory |
 | Beats Studio Buds | A2512, A2513, A2514 | 0x2011 | ANC and Transparency listening modes | Exploratory |
 | Beats Studio3 Wireless | A1914 | 0x2009 | Pure ANC can be switched on and off, but Transparency is not documented | Exploratory |
+
+### Powerbeats Pro 2
+
+On 2026-11-30 a consented `pods-control support-report` ran against the only
+connected compatible output, Powerbeats Pro 2, on macOS 27.0.1 (26A434) with
+pods-control 0.6.0. The command exited 0. Restoration was `RESTORED`.
+
+The report resolved the model as Powerbeats Pro 2, identifier
+`BTHeadphones76,8221`, product `0x201D`. That product ID matches this table.
+The family line still prints `Beats (exploratory)` because that label covers
+the whole Beats family.
+
+Advertised listening modes were Off, Transparency, and Noise cancellation.
+Adaptive Audio was absent, and there were no other advertised modes. The mode
+query answered with a recognized mode. Consented writes:
+
+| Write | Verdict |
+| --- | --- |
+| `listening-mode set transparency` | Verified |
+| `listening-mode set off` | Verified |
+| `listening-mode set noise-cancellation` | Verified, as the restoration of the captured initial mode |
+| `conversation-awareness set` | Skipped, because the capability is not supported |
+
+Off read back as Off, so this device accepts that mode. Noise cancellation was
+already selected at the start of the run, so its verified verdict is the
+restoration write after the other modes.
+
+Conversation Awareness is unavailable. The query answers and a setter is
+exposed, and the write test skipped it because the device reports the
+capability as not supported. A skip is not a verified set.
+
+`listening-mode cycle`, `status`, ear placement, selected input and output, and
+one-earbud control were outside this report. Those cells stay Pending.
 
 The table omits models without documented listening modes, such as AirPods 1
 through 3, AirPods 4 without ANC, Beats Solo 4, Beats Solo Buds, and Powerbeats

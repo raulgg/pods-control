@@ -9,7 +9,8 @@ requests are welcome.
 - For a compatibility report, connect exactly one compatible AirPods or Beats
   device and run `pods-control support-report`. Review the local report
   before deciding whether to open the GitHub form.
-- Beats reports are welcome, but we have not verified support.
+- Powerbeats Pro 2 listening modes are partially verified on macOS 27.0.1.
+  Other Beats models are still exploratory, and reports for them are welcome.
 - Check the [device compatibility matrix](docs/compatibility.md) for verified
   capabilities and candidates that still need testing.
 - For a bug, include the macOS version, device model, command, expected result,
