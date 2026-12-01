@@ -33,9 +33,13 @@ uses the canonical names. There is intentionally no alias for `off`.
 An unknown mode or state token produces `bad-args` (exit `2`). Stderr names
 the unknown listening mode, or a conversation-awareness state other than
 `on` or `off`. `--json` copies that sentence into `reason` and keeps `error`
-as `bad-args`. For an individual resource command, a valid feature that the
-connected hardware does not provide produces `unsupported` (exit `4`).
-Aggregate status instead omits a proven-unsupported field.
+as `bad-args`. An individual resource command produces `unsupported` (exit
+`4`) only when there is affirmative evidence that the device lacks the
+requested mode or feature. Today only `listening-mode set` and `cycle`, and
+`conversation-awareness get` and `set`, can produce it. A missing or unreadable
+control path produces `unavailable` (exit `6`) instead, so `listening-mode get`
+and `list` never report `unsupported`. Aggregate status instead omits a
+proven-unsupported field.
 
 Operational commands accept `--device NAME`, `--json`, and `--debug` in any
 position. `--device` uses a case-insensitive, whole-name match among the
