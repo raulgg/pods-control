@@ -396,13 +396,8 @@ final class ListeningModeCoordinator {
       correlation: candidate.allowOffCorrelation,
       allowOffFromAV: avSession
     )
-    // When neither provider is ready, keep the unready AV session so its
-    // observations decide the failure. For get and list that is unavailable or
-    // read-error (get treats unknown as ready). For set and cycle it is
-    // unsupported only when a complete inventory lacks the target, or leaves
-    // fewer than two cycle modes; otherwise it is unavailable.
-    if avSession == nil || isReady(halSession, for: command) { return halSession }
-    return avSession
+    if isReady(halSession, for: command) { return halSession }
+    return avSession ?? halSession
   }
 
   private func session(
