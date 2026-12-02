@@ -396,10 +396,8 @@ final class ListeningModeCoordinator {
       correlation: candidate.allowOffCorrelation,
       allowOffFromAV: avSession
     )
-    // The preferred provider preserves the established unknown/unsupported
-    // result when the logical device exists but preflight cannot proceed.
-    if avSession == nil || isReady(halSession, for: command) { return halSession }
-    return avSession
+    if isReady(halSession, for: command) { return halSession }
+    return avSession ?? halSession
   }
 
   private func session(
