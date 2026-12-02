@@ -90,8 +90,9 @@ Test changes to live private-API behavior on supported hardware. Follow the
 [hardware testing guide](docs/hardware-testing.md) before merging a discovery
 change. State the macOS version and device in the pull request. Automated tests
 must not write device settings. Update
-[`docs/compatibility.md`](docs/compatibility.md) when a hardware check changes a
-device or capability status.
+[`docs/compatibility.md`](docs/compatibility.md) when a support report or
+command run changes a device or capability status. Record the manual checks in
+the hardware testing guide's manual verification results.
 
 ### Source layout
 
