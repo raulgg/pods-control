@@ -253,6 +253,18 @@ final class PrivateAudioDevice: CompatibleAudioDevice {
       return nil
     }
 
+    // Other vendors' headphones can report a listening mode too, so modes alone
+    // do not make a device compatible. Real AirPods may not report a model
+    // identifier, so only one that names another vendor rejects the device.
+    if object.responds(to: modelIDSelector),
+       let modelIdentifier = object.perform(modelIDSelector)?
+       .takeUnretainedValue() as? String,
+       AppleAudioProducts.isKnownNonApple(modelIdentifier)
+    {
+      logger.debug("device.\(index).non_apple_vendor", true)
+      return nil
+    }
+
     // The name selector stays uninvoked unless the caller wants the name, so
     // the device keeps no name at all rather than a blank one.
     var name: String?

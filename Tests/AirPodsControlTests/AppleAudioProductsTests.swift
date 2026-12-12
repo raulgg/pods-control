@@ -56,4 +56,26 @@ struct AppleAudioProductsTests {
     #expect(unknown.modelName == nil)
     #expect(unknown.bluetoothProductID == 60000)
   }
+
+  @Test(
+    "Recognizes only decodable identifiers from other vendors as non-Apple",
+    arguments: [
+      ("BTHeadphones1356,3571", true),
+      ("btheadphones1356,3571", true),
+      ("BTHeadphones0,0", true),
+      ("BTHeadphones76,8231", false),
+      ("BTHeadphones76,60000", false),
+      ("AirPodsTest1,1", false),
+      ("", false),
+      ("BTHeadphones", false),
+      ("BTHeadphones1356", false),
+      ("BTHeadphones1356,", false),
+      ("BTHeadphones1356,3571,0", false),
+      ("BTHeadphones65536,3571", false),
+      ("WH-1000XM6", false),
+    ]
+  )
+  func recognizesNonAppleVendor(modelIdentifier: String, expected: Bool) {
+    #expect(AppleAudioProducts.isKnownNonApple(modelIdentifier) == expected)
+  }
 }
