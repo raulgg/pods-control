@@ -34,7 +34,7 @@ jobs:
     steps:
       - name: Stack CI Gate
         id: gate
-        uses: raulgg/stack-ci-gate@0aa56dbd636b767845e572fefe8a8a487b524879 # v1.1.0
+        uses: raulgg/stack-ci-gate@a0104f51b35378a7d50395ee9742ddaf6aa79a65 # v1.2.0
 
   build:
     name: Build, test, and verify install
