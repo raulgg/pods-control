@@ -104,6 +104,15 @@ enum AppleAudioProducts {
     return nil
   }
 
+  // True only when the identifier decodes and names another vendor. A missing
+  // or unrecognized identifier proves nothing about who made the device.
+  static func isKnownNonApple(_ modelIdentifier: String) -> Bool {
+    guard let bluetoothIDs = bluetoothIdentifiers(for: modelIdentifier) else {
+      return false
+    }
+    return bluetoothIDs.vendorID != appleVendorID
+  }
+
   static func hexProductID(_ productID: Int) -> String {
     "0x" + String(format: "%04X", productID)
   }

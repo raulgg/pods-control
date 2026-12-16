@@ -30,6 +30,7 @@ final class FakeAudioRoutingBackend: AudioRoutingBackend {
   var listeningModeSettable: [AudioDeviceID: AudioRoutingRead<Bool>] = [:]
   var inEarPlacements: [AudioDeviceID: BluetoothEarPlacementRead] = [:]
   var listeningModeWriteResult: AudioRoutingWrite = .unavailable
+  var appliesListeningModeWrites = false
   private(set) var listeningModeWrites: [(AudioDeviceID, UInt32)] = []
   private(set) var audioDeviceReadCount = 0
   private(set) var outputDefaultReadCount = 0
@@ -154,6 +155,7 @@ final class FakeAudioRoutingBackend: AudioRoutingBackend {
     for deviceID: AudioDeviceID
   ) -> AudioRoutingWrite {
     listeningModeWrites.append((deviceID, rawValue))
+    if appliesListeningModeWrites { listeningModes[deviceID] = .value(rawValue) }
     return listeningModeWriteResult
   }
 

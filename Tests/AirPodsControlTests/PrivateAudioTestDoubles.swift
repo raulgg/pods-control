@@ -68,12 +68,12 @@ let rawListeningModeValues: [ListeningMode: String] = [
 
   let outputName: String
   let modes: [String]
-  var mode: String
+  var mode: String?
   let conversationAwarenessSupported: Bool
   var conversationAwarenessEnabled: Bool
   let listeningModeUpdateDelivery: ListeningModeUpdateDelivery
   let appliesConversationAwarenessWrite: Bool
-  let modelIdentifier: String
+  let modelIdentifier: String?
   let listeningModeError: NSError?
   let conversationAwarenessError: NSError?
   let deviceIdentifier: String
@@ -85,12 +85,12 @@ let rawListeningModeValues: [ListeningMode: String] = [
   init(
     name: String,
     modes: [String] = Array(rawListeningModeValues.values),
-    mode: String = rawListeningModeValues[.transparency]!,
+    mode: String? = rawListeningModeValues[.transparency]!,
     conversationAwarenessSupported: Bool = true,
     conversationAwarenessEnabled: Bool = false,
     listeningModeUpdateDelivery: ListeningModeUpdateDelivery = .immediate,
     appliesConversationAwarenessWrite: Bool = true,
-    modelIdentifier: String = "AirPodsTest1,1",
+    modelIdentifier: String? = "AirPodsTest1,1",
     deviceIdentifier: String = UUID().uuidString,
     listeningModeError: NSError? = nil,
     conversationAwarenessError: NSError? = nil
@@ -113,7 +113,7 @@ let rawListeningModeValues: [ListeningMode: String] = [
     return outputName
   }
 
-  @objc(modelID) func modelID() -> String {
+  @objc(modelID) func modelID() -> String? {
     modelIdentifier
   }
 
@@ -126,7 +126,7 @@ let rawListeningModeValues: [ListeningMode: String] = [
     modes
   }
 
-  @objc(currentBluetoothListeningMode) func currentListeningMode() -> String {
+  @objc(currentBluetoothListeningMode) func currentListeningMode() -> String? {
     mode
   }
 

@@ -515,11 +515,13 @@ CLI version. The model name is resolved locally: the model identifier embeds the
 Bluetooth product ID, and the CLI maps known product IDs to model names (see the
 [device compatibility matrix](compatibility.md)).
 
-Product identity is optional report data, not a selection prerequisite. If the
-family or model identifier is missing, rejected, or unrecognized, the command
-still succeeds and renders a partial report from every safe observation it can
-collect. Explicit consent and the captured runtime plan—not identity—decide
-whether write tests can run.
+Product identity is optional report data, not a selection prerequisite, with one
+exception: a model identifier that names a Bluetooth vendor other than Apple
+rules the device out, as it does for every command. If the family or model
+identifier is missing, rejected, or unrecognized, the command still succeeds and
+renders a partial report from every safe observation it can collect. Explicit
+consent and the captured runtime plan—not identity—decide whether write tests
+can run.
 
 Unknown advertised listening modes that can be represented safely appear under
 `Other modes`. Missing values appear as `Unavailable / not reported`; the

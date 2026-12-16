@@ -163,6 +163,9 @@
   observations, supported features, current canonical states, and observed write
   results without exposing Objective-C selectors or private AVFoundation values.
   It also provides the device name unless the adapter was asked not to read it.
+  A device whose model identifier names a Bluetooth vendor other than Apple is
+  not compatible, whatever modes it reports. A missing or unrecognized model
+  identifier does not rule a device out.
 
 **Private Audio adapter**
 : The production adapter used by individual resource commands and compatibility
